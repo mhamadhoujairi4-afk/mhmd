@@ -14,25 +14,25 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            -webkit-tap-highlight-color: transparent; /* إزالة وميض الضغط على الهاتف */
+            -webkit-tap-highlight-color: transparent;
         }
 
         html, body {
             max-width: 100%;
-            overflow-x: hidden; /* منع التمرير الأفقي */
+            overflow-x: hidden;
         }
 
         body {
             background-color: #f4f4f4;
-            padding-bottom: calc(70px + env(safe-area-inset-bottom)); /* مساحة للشريط السفلي */
+            padding-bottom: calc(70px + env(safe-area-inset-bottom));
         }
 
         /* Pages Styling */
         .page {
             display: none;
             min-height: 100dvh;
-            background-color: #f4f4f4; /* خلفية رمادية خفيفة للصفحات */
-            padding: 0 15px; /* مسافة جانبية للصفحات */
+            background-color: #f4f4f4;
+            padding: 0 15px;
         }
 
         .page.active {
@@ -43,7 +43,7 @@
         .top-header {
             display: flex;
             align-items: center;
-            gap: 12px; /* مسافة بين العناصر */
+            gap: 12px;
             padding: 20px 0 15px 0;
             background-color: #f4f4f4;
             position: sticky;
@@ -51,9 +51,8 @@
             z-index: 900;
         }
 
-        /* Search Bar */
         .search-bar {
-            flex: 1; /* يأخذ كل المساحة المتاحة المتبقية */
+            flex: 1;
             display: flex;
             align-items: center;
             background-color: #ffffff;
@@ -68,7 +67,7 @@
             background: none;
             width: 100%;
             font-size: 14px;
-            margin-left: 10px; /* مسافة بين الأيقونة والنص */
+            margin-left: 10px;
             color: #555;
         }
 
@@ -76,31 +75,80 @@
             color: #aaa;
         }
 
-        /* Header Icons Container */
         .header-icons {
             display: flex;
             align-items: center;
-            gap: 15px; /* مسافة بين أيقونتي الإشعارات والقلب */
+            gap: 20px;
         }
 
         .header-icons a {
             color: #333;
-            font-size: 20px;
+            font-size: 22px;
             text-decoration: none;
-            position: relative;
             cursor: pointer;
         }
 
-        /* Notification Badge (اختياري - نقطة حمراء صغيرة) */
-        .badge {
-            position: absolute;
-            top: -2px;
-            right: -2px;
-            width: 8px;
-            height: 8px;
-            background-color: #ff4757;
+        /* ========================================= */
+        /* Slide-Down Pages (Notifications & Favorites) */
+        /* ========================================= */
+        .slide-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100dvh;
+            background-color: #ffffff;
+            z-index: 2000; /* فوق كل شيء */
+            transform: translateY(-100%); /* مخفية بالأعلى */
+            transition: transform 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .slide-page.active {
+            transform: translateY(0); /* تظهر وتنزلق للأسفل */
+        }
+
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 15px;
+            border-bottom: 1px solid #eee;
+            background-color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .slide-header h3 {
+            font-size: 18px;
+            color: #333;
+        }
+
+        .close-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f4f4f4;
             border-radius: 50%;
-            border: 1px solid #f4f4f4;
+            color: #555;
+            font-size: 18px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .close-btn:active {
+            background-color: #e0e0e0;
+        }
+
+        .slide-content {
+            padding: 20px 15px;
+            flex: 1;
         }
 
         /* Bottom Navigation Bar */
@@ -134,10 +182,9 @@
         }
 
         .nav-item i {
-            font-size: 15px; /* حجم الأيقونات السفلية */
+            font-size: 15px;
         }
 
-        /* Active Item Color */
         .nav-item.active {
             color: #007bff;
         }
@@ -145,28 +192,25 @@
 </head>
 <body>
 
-    <!-- 5 Pages -->
+    <!-- 5 Main Pages -->
 
-    <!-- Home Page (With Header) -->
+    <!-- Home Page -->
     <div id="home" class="page active">
         <!-- Top Header -->
         <div class="top-header">
-            <!-- Search Bar -->
             <div class="search-bar">
                 <i class="fas fa-search" style="color: #aaa; font-size: 14px;"></i>
                 <input type="text" placeholder="ابحث عن المتاجر والمنتجات...">
             </div>
             
-            <!-- Header Icons -->
             <div class="header-icons">
-                <!-- Heart Icon -->
-                <a><i class="fas fa-heart"></i></a>
-                <!-- Notification Icon with Badge -->
-                <a><i class="fas fa-bell"></i><span class="badge"></span></a>
+                <!-- Heart Icon -> Opens Favorites -->
+                <a onclick="openSlidePage('favoritesPage')"><i class="fas fa-heart"></i></a>
+                <!-- Bell Icon -> Opens Notifications -->
+                <a onclick="openSlidePage('notificationsPage')"><i class="fas fa-bell"></i></a>
             </div>
         </div>
         
-        <!-- باقي محتوى الصفحة الرئيسية يبدأ من هنا -->
         <h3>المحتوى الرئيسي</h3>
     </div>
 
@@ -175,53 +219,86 @@
     <div id="payment" class="page"><h2>Payment Page</h2></div>
     <div id="profile" class="page"><h2>Profile Page</h2></div>
 
-    <!-- Bottom Navigation (Icons Only) -->
+
+    <!-- ========================================= -->
+    <!-- Hidden Slide-Down Pages                    -->
+    <!-- ========================================= -->
+
+    <!-- Notifications Slide Page -->
+    <div id="notificationsPage" class="slide-page">
+        <div class="slide-header">
+            <h3>الإشعارات</h3>
+            <a class="close-btn" onclick="closeSlidePage('notificationsPage')">
+                <i class="fas fa-times"></i>
+            </a>
+        </div>
+        <div class="slide-content">
+            <p>لا توجد إشعارات جديدة حالياً.</p>
+            <!-- يمكنك إضافة عناصر الإشعارات هنا -->
+        </div>
+    </div>
+
+    <!-- Favorites Slide Page -->
+    <div id="favoritesPage" class="slide-page">
+        <div class="slide-header">
+            <h3>المفضلة</h3>
+            <a class="close-btn" onclick="closeSlidePage('favoritesPage')">
+                <i class="fas fa-times"></i>
+            </a>
+        </div>
+        <div class="slide-content">
+            <p>قائمة المفضلة فارغة.</p>
+            <!-- يمكنك إضافة عناصر المفضلة هنا -->
+        </div>
+    </div>
+
+
+    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
-        <!-- Home -->
         <a class="nav-item active" onclick="showPage('home', this)">
             <i class="fas fa-home"></i>
         </a>
-        <!-- Stores -->
         <a class="nav-item" onclick="showPage('stores', this)">
             <i class="fas fa-store"></i>
         </a>
-        <!-- Delivery -->
         <a class="nav-item" onclick="showPage('delivery', this)">
             <i class="fas fa-truck-fast"></i>
         </a>
-        <!-- Payment -->
         <a class="nav-item" onclick="showPage('payment', this)">
             <i class="fas fa-credit-card"></i>
         </a>
-        <!-- Profile -->
         <a class="nav-item" onclick="showPage('profile', this)">
             <i class="fas fa-user"></i>
         </a>
     </nav>
 
-    <!-- Navigation Script -->
+    <!-- Scripts -->
     <script>
+        // Function to handle main bottom navigation
         function showPage(pageId, element) {
-            // Hide all pages
             var pages = document.querySelectorAll('.page');
             pages.forEach(function(page) {
                 page.classList.remove('active');
             });
 
-            // Show the selected page
             document.getElementById(pageId).classList.add('active');
 
-            // Remove active color from all icons
             var navItems = document.querySelectorAll('.nav-item');
             navItems.forEach(function(item) {
                 item.classList.remove('active');
             });
 
-            // Add active color to the clicked icon
             element.classList.add('active');
-            
-            // إخفاء شريط العنوان في المتصفح للهاتف (إن أمكن) لإعطاء مظهر التطبيق
-            window.scrollTo(0, 1);
+        }
+
+        // Function to open the slide-down pages
+        function openSlidePage(pageId) {
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Function to close the slide-down pages
+        function closeSlidePage(pageId) {
+            document.getElementById(pageId).classList.remove('active');
         }
     </script>
 

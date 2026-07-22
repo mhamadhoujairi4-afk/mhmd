@@ -2,7 +2,8 @@
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- تحسين العرض ليناسب الهاتف ومنع التكبير العرضي -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Bottom Navigation</title>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -13,18 +14,25 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent; /* إزالة وميض الضغط على الهاتف */
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden; /* منع التمرير الأفقي */
         }
 
         body {
             background-color: #f4f4f4;
-            padding-bottom: 70px; /* Space for bottom nav */
+            padding-bottom: calc(70px + env(safe-area-inset-bottom)); /* مساحة للشريط السفلي + مساحة الأمان للهواتف الحديثة */
         }
 
         /* Empty Pages Styling */
         .page {
             display: none;
-            min-height: 100vh;
+            min-height: 100dvh; /* ارتفاع ديناميكي يناسب شاشات الهاتف أفضل من vh */
             background-color: #ffffff; /* Blank white pages */
+            padding: 20px; /* مسافة داخلية لطيفة */
         }
 
         .page.active {
@@ -42,7 +50,8 @@
             display: flex;
             justify-content: space-around;
             align-items: center;
-            height: 70px;
+            height: calc(70px + env(safe-area-inset-bottom)); /* دعم مساحة الأمان السفلية */
+            padding-bottom: env(safe-area-inset-bottom);
             z-index: 1000;
             border-top: 1px solid #eee;
         }
@@ -61,7 +70,7 @@
         }
 
         .nav-item i {
-            font-size: 24px; /* Increased icon size slightly since text is removed */
+            font-size: 18px; /* تم تصغير حجم الأيقونات هنا */
         }
 
         /* Active Item Color */
@@ -73,12 +82,11 @@
 <body>
 
     <!-- 5 Empty Pages -->
-    <div id="home" class="page active"></div>
-    <div id="stores" class="page"></div>
-    <div id="delivery" class="page"></div>
-    <div id="payment" class="page"></div>
-    <div id="profile" class="page"></div>
-
+    <div id="home" class="page active"><h2>Home Page</h2></div>
+    <div id="stores" class="page"><h2>Stores Page</h2></div>
+    <div id="delivery" class="page"><h2>Delivery Page</h2></div>
+    <div id="payment" class="page"><h2>Payment Page</h2></div>
+    <div id="profile" class="page"><h2>Profile Page</h2></div>
 
     <!-- Bottom Navigation (Icons Only) -->
     <nav class="bottom-nav">
@@ -124,6 +132,9 @@
 
             // Add active color to the clicked icon
             element.classList.add('active');
+            
+            // إخفاء شريط العنوان في المتصفح للهاتف (إن أمكن) لإعطاء مظهر التطبيق
+            window.scrollTo(0, 1);
         }
     </script>
 

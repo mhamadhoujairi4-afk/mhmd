@@ -24,19 +24,83 @@
 
         body {
             background-color: #f4f4f4;
-            padding-bottom: calc(70px + env(safe-area-inset-bottom)); /* مساحة للشريط السفلي + مساحة الأمان للهواتف الحديثة */
+            padding-bottom: calc(70px + env(safe-area-inset-bottom)); /* مساحة للشريط السفلي */
         }
 
-        /* Empty Pages Styling */
+        /* Pages Styling */
         .page {
             display: none;
-            min-height: 100dvh; /* ارتفاع ديناميكي يناسب شاشات الهاتف أفضل من vh */
-            background-color: #ffffff; /* Blank white pages */
-            padding: 20px; /* مسافة داخلية لطيفة */
+            min-height: 100dvh;
+            background-color: #f4f4f4; /* خلفية رمادية خفيفة للصفحات */
+            padding: 0 15px; /* مسافة جانبية للصفحات */
         }
 
         .page.active {
             display: block;
+        }
+
+        /* Top Header Section */
+        .top-header {
+            display: flex;
+            align-items: center;
+            gap: 12px; /* مسافة بين العناصر */
+            padding: 20px 0 15px 0;
+            background-color: #f4f4f4;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            flex: 1; /* يأخذ كل المساحة المتاحة المتبقية */
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            border-radius: 30px;
+            padding: 10px 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            background: none;
+            width: 100%;
+            font-size: 14px;
+            margin-left: 10px; /* مسافة بين الأيقونة والنص */
+            color: #555;
+        }
+
+        .search-bar input::placeholder {
+            color: #aaa;
+        }
+
+        /* Header Icons Container */
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 15px; /* مسافة بين أيقونتي الإشعارات والقلب */
+        }
+
+        .header-icons a {
+            color: #333;
+            font-size: 20px;
+            text-decoration: none;
+            position: relative;
+            cursor: pointer;
+        }
+
+        /* Notification Badge (اختياري - نقطة حمراء صغيرة) */
+        .badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 8px;
+            height: 8px;
+            background-color: #ff4757;
+            border-radius: 50%;
+            border: 1px solid #f4f4f4;
         }
 
         /* Bottom Navigation Bar */
@@ -50,7 +114,7 @@
             display: flex;
             justify-content: space-around;
             align-items: center;
-            height: calc(70px + env(safe-area-inset-bottom)); /* دعم مساحة الأمان السفلية */
+            height: calc(70px + env(safe-area-inset-bottom));
             padding-bottom: env(safe-area-inset-bottom);
             z-index: 1000;
             border-top: 1px solid #eee;
@@ -70,7 +134,7 @@
         }
 
         .nav-item i {
-            font-size: 15px; /* تم تصغير حجم الأيقونات هنا مجدداً */
+            font-size: 15px; /* حجم الأيقونات السفلية */
         }
 
         /* Active Item Color */
@@ -81,8 +145,31 @@
 </head>
 <body>
 
-    <!-- 5 Empty Pages -->
-    <div id="home" class="page active"><h2>Home Page</h2></div>
+    <!-- 5 Pages -->
+
+    <!-- Home Page (With Header) -->
+    <div id="home" class="page active">
+        <!-- Top Header -->
+        <div class="top-header">
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <i class="fas fa-search" style="color: #aaa; font-size: 14px;"></i>
+                <input type="text" placeholder="ابحث عن المتاجر والمنتجات...">
+            </div>
+            
+            <!-- Header Icons -->
+            <div class="header-icons">
+                <!-- Heart Icon -->
+                <a><i class="fas fa-heart"></i></a>
+                <!-- Notification Icon with Badge -->
+                <a><i class="fas fa-bell"></i><span class="badge"></span></a>
+            </div>
+        </div>
+        
+        <!-- باقي محتوى الصفحة الرئيسية يبدأ من هنا -->
+        <h3>المحتوى الرئيسي</h3>
+    </div>
+
     <div id="stores" class="page"><h2>Stores Page</h2></div>
     <div id="delivery" class="page"><h2>Delivery Page</h2></div>
     <div id="payment" class="page"><h2>Payment Page</h2></div>
